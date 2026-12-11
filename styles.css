@@ -46,6 +46,8 @@ html, body {
   color: var(--on-surface);
   font-family: var(--font-family);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-touch-callout: none;
   user-select: none;
 }
@@ -448,11 +450,12 @@ input, select, textarea {
 
 /* Tarjeta de Empleado */
 .card-empleado {
-  background-color: #F7F2FA;
+  background-color: #EDEAF2;
   border-radius: var(--radius-md);
   padding: 10px 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
-  border: 1px solid var(--outline-variant);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  border: none;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -465,20 +468,20 @@ input, select, textarea {
 }
 
 .card-rubrica {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--primary);
 }
 
 .card-badge {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  font-size: 0.72rem;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -491,13 +494,13 @@ input, select, textarea {
 }
 
 .card-nivel {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--on-surface);
 }
 
 .card-nombre {
-  font-size: 0.94rem;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--on-surface);
   line-height: 1.25;
@@ -505,14 +508,14 @@ input, select, textarea {
 }
 
 .card-categoria {
-  font-size: 0.81rem;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--color-categoria);
   line-height: 1.2;
 }
 
 .card-centro {
-  font-size: 0.81rem;
+  font-size: 12px;
   color: var(--on-surface-variant);
   line-height: 1.2;
 }
@@ -524,20 +527,21 @@ input, select, textarea {
 .card-divider {
   height: 0.5px;
   background-color: var(--outline-variant);
-  margin: 4px 0;
+  margin: 5px 0 4px 0;
 }
 
 .card-dates-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  font-size: clamp(9.5px, 2.75vw, 11.5px);
+  gap: 4px;
+  font-size: clamp(8.5px, 2.35vw, 11px);
+  letter-spacing: -0.15px;
   font-variant-numeric: tabular-nums;
 }
 
 .date-badge-text {
-  display: flex;
+  display: inline-flex;
   gap: 2px;
   white-space: nowrap;
 }
