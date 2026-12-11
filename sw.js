@@ -1,9 +1,9 @@
-const CACHE_NAME = 'personal-xt-cache-v9';
+const CACHE_NAME = 'personal-xt-cache-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=10',
+  './app.js?v=10',
   './data.js',
   './manifest.json',
   './icons/icon-192.png',
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();

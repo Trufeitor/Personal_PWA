@@ -56,6 +56,7 @@ const nacDia = document.getElementById('nac-dia');
 const nacMes = document.getElementById('nac-mes');
 const nacAnio = document.getElementById('nac-anio');
 
+const searchForm = document.getElementById('search-form');
 const btnBuscar = document.getElementById('btn-buscar');
 const btnBirthday = document.getElementById('btn-birthday');
 const btnBackResults = document.getElementById('btn-back-results');
@@ -527,13 +528,19 @@ function searchBirthdaysToday() {
 }
 
 // Event Listeners de Búsqueda y Navegación
-btnBuscar.addEventListener('click', executeSearch);
+searchForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
+  executeSearch();
+});
 btnBirthday.addEventListener('click', searchBirthdaysToday);
 
-// Soporte para tecla Enter en los campos de texto
+// Soporte para tecla Enter en todos los campos (lanza búsqueda en lugar de pasar de caja)
 [inputRubrica, inputNombre, inputNivel, inputCentro, inputCategoria, antDia, antMes, antAnio, antcatDia, antcatMes, antcatAnio, nacDia, nacMes, nacAnio].forEach(input => {
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' || e.keyCode === 13) {
       e.preventDefault();
       input.blur();
       executeSearch();
