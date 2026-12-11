@@ -521,7 +521,7 @@ function searchBirthdaysToday() {
     return targetSuffixes.some(suffix => item.fn.endsWith(suffix));
   });
 
-  renderResults(results, 'Cumpleaños hoy');
+  renderResults(results, '🎂');
   clearSearchForm();
   history.pushState({ screen: 'results' }, '');
   showScreen(screenResults);
