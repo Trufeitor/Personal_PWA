@@ -1,4 +1,4 @@
-const CACHE_NAME = 'personal-xt-cache-v7';
+const CACHE_NAME = 'personal-xt-cache-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
