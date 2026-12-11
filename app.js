@@ -57,6 +57,7 @@ const nacMes = document.getElementById('nac-mes');
 const nacAnio = document.getElementById('nac-anio');
 
 const btnBuscar = document.getElementById('btn-buscar');
+const btnBirthday = document.getElementById('btn-birthday');
 const btnBackResults = document.getElementById('btn-back-results');
 const resultsTitle = document.getElementById('results-title');
 const resultsContainer = document.getElementById('results-container');
@@ -444,8 +445,8 @@ function formatDate(dateStr) {
 }
 
 // Renderizado de las tarjetas de resultados
-function renderResults(results) {
-  resultsTitle.textContent = `Resultados (${results.length})`;
+function renderResults(results, titlePrefix = 'Resultados') {
+  resultsTitle.textContent = `${titlePrefix} (${results.length})`;
   resultsContainer.innerHTML = '';
 
   if (results.length === 0) {
@@ -498,8 +499,36 @@ function renderResults(results) {
   resultsContainer.scrollTop = 0;
 }
 
+// Búsqueda de cumpleaños del día actual (incluye nacidos el 29/02 en el 01/03 de años no bisiestos)
+function searchBirthdaysToday() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth() + 1;
+  const day = today.getDate();
+
+  const mm = String(month).padStart(2, '0');
+  const dd = String(day).padStart(2, '0');
+  const targetSuffixes = [`-${mm}-${dd}`];
+
+  const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+  if (month === 3 && day === 1 && !isLeapYear) {
+    targetSuffixes.push('-02-29');
+  }
+
+  const results = DATABASE.filter(item => {
+    if (!item.fn) return false;
+    return targetSuffixes.some(suffix => item.fn.endsWith(suffix));
+  });
+
+  renderResults(results, 'Cumpleaños hoy');
+  clearSearchForm();
+  history.pushState({ screen: 'results' }, '');
+  showScreen(screenResults);
+}
+
 // Event Listeners de Búsqueda y Navegación
 btnBuscar.addEventListener('click', executeSearch);
+btnBirthday.addEventListener('click', searchBirthdaysToday);
 
 // Soporte para tecla Enter en los campos de texto
 [inputRubrica, inputNombre, inputNivel, inputCentro, inputCategoria, antDia, antMes, antAnio, antcatDia, antcatMes, antcatAnio, nacDia, nacMes, nacAnio].forEach(input => {

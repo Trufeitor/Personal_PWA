@@ -321,6 +321,28 @@ input, select, textarea {
   background-color: #FFFFFF;
 }
 
+.btn-birthday {
+  align-self: flex-end;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.btn-birthday:active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  transform: scale(0.96);
+}
+
 /* Estado deshabilitado por Rúbrica */
 .input-group.disabled-by-rubrica {
   opacity: 0.45;
