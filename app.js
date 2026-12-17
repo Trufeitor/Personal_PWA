@@ -548,6 +548,14 @@ btnBirthday.addEventListener('click', searchBirthdaysToday);
   });
 });
 
+// Mantener solo dígitos en las casillas de fecha
+[antDia, antMes, antAnio, antcatDia, antcatMes, antcatAnio, nacDia, nacMes, nacAnio].forEach(input => {
+  input.addEventListener('input', () => {
+    const maxLen = parseInt(input.getAttribute('maxlength') || '4', 10);
+    input.value = input.value.replace(/\D/g, '').slice(0, maxLen);
+  });
+});
+
 function clearSearchForm() {
   inputRubrica.value = '';
   selectContrato.value = 'Todos';

@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#6750A4">
 
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <div id="app">
@@ -80,7 +80,7 @@
         <div class="form-row">
           <div class="input-group" style="flex: 1.1;">
             <label class="input-label">Rúbrica</label>
-            <input type="tel" id="input-rubrica" class="text-input" maxlength="4" placeholder="4 dígitos" inputmode="numeric" enterkeyhint="search">
+            <input type="text" id="input-rubrica" class="text-input" maxlength="4" placeholder="4 dígitos" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
           </div>
           <div class="input-group other-field" style="flex: 1.35;">
             <label class="input-label">Contrato</label>
@@ -134,9 +134,9 @@
         <div class="date-row other-field">
           <span class="date-label" style="color: var(--color-antiguedad);">Antigüedad</span>
           <div class="date-inputs">
-            <input type="tel" id="ant-dia" class="text-input date-input-box" maxlength="2" placeholder="D" inputmode="numeric" enterkeyhint="search">
-            <input type="tel" id="ant-mes" class="text-input date-input-box" maxlength="2" placeholder="M" inputmode="numeric" enterkeyhint="search">
-            <input type="tel" id="ant-anio" class="text-input date-input-box year" maxlength="4" placeholder="AAAA" inputmode="numeric" enterkeyhint="search">
+            <input type="text" id="ant-dia" class="text-input date-input-box" maxlength="2" placeholder="D" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
+            <input type="text" id="ant-mes" class="text-input date-input-box" maxlength="2" placeholder="M" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
+            <input type="text" id="ant-anio" class="text-input date-input-box year" maxlength="4" placeholder="AAAA" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
           </div>
           <div class="disabled-click-overlay" style="display: none;"></div>
         </div>
@@ -145,9 +145,9 @@
         <div class="date-row other-field">
           <span class="date-label" style="color: var(--color-ant-cat);">Antigüedad Cat.</span>
           <div class="date-inputs">
-            <input type="tel" id="antcat-dia" class="text-input date-input-box" maxlength="2" placeholder="D" inputmode="numeric" enterkeyhint="search">
-            <input type="tel" id="antcat-mes" class="text-input date-input-box" maxlength="2" placeholder="M" inputmode="numeric" enterkeyhint="search">
-            <input type="tel" id="antcat-anio" class="text-input date-input-box year" maxlength="4" placeholder="AAAA" inputmode="numeric" enterkeyhint="search">
+            <input type="text" id="antcat-dia" class="text-input date-input-box" maxlength="2" placeholder="D" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
+            <input type="text" id="antcat-mes" class="text-input date-input-box" maxlength="2" placeholder="M" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
+            <input type="text" id="antcat-anio" class="text-input date-input-box year" maxlength="4" placeholder="AAAA" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
           </div>
           <div class="disabled-click-overlay" style="display: none;"></div>
         </div>
@@ -156,9 +156,9 @@
         <div class="date-row other-field">
           <span class="date-label" style="color: var(--color-nacimiento);">F. Nacimiento</span>
           <div class="date-inputs">
-            <input type="tel" id="nac-dia" class="text-input date-input-box" maxlength="2" placeholder="D" inputmode="numeric" enterkeyhint="search">
-            <input type="tel" id="nac-mes" class="text-input date-input-box" maxlength="2" placeholder="M" inputmode="numeric" enterkeyhint="search">
-            <input type="tel" id="nac-anio" class="text-input date-input-box year" maxlength="4" placeholder="AAAA" inputmode="numeric" enterkeyhint="search">
+            <input type="text" id="nac-dia" class="text-input date-input-box" maxlength="2" placeholder="D" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
+            <input type="text" id="nac-mes" class="text-input date-input-box" maxlength="2" placeholder="M" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
+            <input type="text" id="nac-anio" class="text-input date-input-box year" maxlength="4" placeholder="AAAA" inputmode="numeric" pattern="[0-9]*" enterkeyhint="search">
           </div>
           <div class="disabled-click-overlay" style="display: none;"></div>
         </div>
@@ -209,6 +209,6 @@
 
   <!-- Carga de datos cifrados y lógica -->
   <script src="data.js"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
